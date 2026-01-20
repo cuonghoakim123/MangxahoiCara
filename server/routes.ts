@@ -6,11 +6,35 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  
+  app.get("/api/events", async (req, res) => {
+    try {
+      const events = await storage.getEvents();
+      res.json(events);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch events" });
+    }
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/artworks", async (req, res) => {
+    try {
+      const tab = (req.query.tab as string) || "discover";
+      const artworks = await storage.getArtworks(tab);
+      res.json(artworks);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch artworks" });
+    }
+  });
+
+  app.post("/api/artworks/:id/like", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.likeArtwork(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to like artwork" });
+    }
+  });
 
   return httpServer;
 }
