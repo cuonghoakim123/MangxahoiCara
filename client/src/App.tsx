@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/lib/theme-provider";
 import NotFound from "@/pages/not-found";
 import LandingPage from "@/pages/landing";
 import LoginPage from "@/pages/login";
+import SignupPage from "@/pages/signup";
 import ExplorePage from "@/pages/explore";
 
 function Router() {
@@ -14,6 +15,7 @@ function Router() {
     <Switch>
       <Route path="/" component={LandingPage} />
       <Route path="/login" component={LoginPage} />
+      <Route path="/signup" component={SignupPage} />
       <Route path="/explore" component={ExplorePage} />
       <Route component={NotFound} />
     </Switch>
