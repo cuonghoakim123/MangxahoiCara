@@ -50,9 +50,9 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-10">
-            <Link href="/signup">
+            <Link href="/signup" className="block w-full max-w-xs mx-auto">
               <Button
-                className="w-full max-w-xs bg-zinc-800 hover:bg-zinc-700 text-white rounded-full py-6 text-base"
+                className="w-full bg-zinc-800 hover:bg-zinc-700 text-white rounded-full py-6 text-base pointer-events-none"
                 data-testid="button-signup-main"
               >
                 Sign up
