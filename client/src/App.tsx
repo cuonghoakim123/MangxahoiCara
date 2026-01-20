@@ -11,6 +11,7 @@ import SignupPage from "@/pages/signup";
 import ExplorePage from "@/pages/explore";
 import JobsPage from "@/pages/jobs";
 import BlogPage from "@/pages/blog";
+import StorePage from "@/pages/store";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/explore" component={ExplorePage} />
       <Route path="/jobs" component={JobsPage} />
       <Route path="/blog" component={BlogPage} />
+      <Route path="/store" component={StorePage} />
       <Route component={NotFound} />
     </Switch>
   );
