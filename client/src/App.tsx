@@ -5,12 +5,15 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/lib/theme-provider";
 import NotFound from "@/pages/not-found";
+import LandingPage from "@/pages/landing";
+import LoginPage from "@/pages/login";
 import ExplorePage from "@/pages/explore";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={ExplorePage} />
+      <Route path="/" component={LandingPage} />
+      <Route path="/login" component={LoginPage} />
       <Route path="/explore" component={ExplorePage} />
       <Route component={NotFound} />
     </Switch>
