@@ -4,7 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Mail } from "lucide-react";
-import { SiGoogle, SiApple } from "react-icons/si";
+import { SiApple } from "react-icons/si";
+import { FcGoogle } from "react-icons/fc";
 const heroArtwork = "/attached_assets/image_1768870795003.png";
 
 export default function LoginPage() {
@@ -19,9 +20,9 @@ export default function LoginPage() {
         />
         {/* Logo */}
         <div className="absolute top-6 left-6 z-10">
-          <Link href="/" className="flex items-baseline gap-0.5">
-            <span className="text-2xl font-serif text-white tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Cara</span>
-            <span className="text-[10px] text-white/60 font-light ml-1">beta</span>
+          <Link href="/" className="flex items-baseline gap-1">
+            <span className="text-2xl text-white tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Cara</span>
+            <span className="text-[10px] text-white/60 font-light">beta</span>
           </Link>
         </div>
         {/* Artist Credit */}
@@ -32,12 +33,12 @@ export default function LoginPage() {
 
       {/* Right Side - Login Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-12">
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-md">
           {/* Mobile Logo */}
           <div className="lg:hidden mb-8 text-center">
-            <Link href="/" className="inline-flex items-baseline gap-0.5">
-              <span className="text-2xl font-serif text-white" style={{ fontFamily: 'Georgia, serif' }}>Cara</span>
-              <span className="text-[10px] text-white/60 font-light ml-1">beta</span>
+            <Link href="/" className="inline-flex items-baseline gap-1">
+              <span className="text-2xl text-white" style={{ fontFamily: 'Georgia, serif' }}>Cara</span>
+              <span className="text-[10px] text-white/60 font-light">beta</span>
             </Link>
           </div>
 
@@ -49,16 +50,16 @@ export default function LoginPage() {
           <div className="space-y-3 mb-6">
             <button
               type="button"
-              className="w-full h-11 flex items-center justify-center gap-3 bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700 rounded-md text-white text-sm font-medium transition-colors"
+              className="w-full h-11 flex items-center justify-center gap-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded text-white text-sm font-medium transition-colors"
               data-testid="button-google-login"
             >
-              <SiGoogle className="h-4 w-4" />
+              <FcGoogle className="h-5 w-5" />
               Log In with Google
             </button>
 
             <button
               type="button"
-              className="w-full h-11 flex items-center justify-center gap-3 bg-white hover:bg-zinc-100 border border-zinc-300 rounded-md text-black text-sm font-medium transition-colors"
+              className="w-full h-11 flex items-center justify-center gap-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded text-white text-sm font-medium transition-colors"
               data-testid="button-apple-login"
             >
               <SiApple className="h-5 w-5" />
@@ -69,10 +70,10 @@ export default function LoginPage() {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-zinc-700/50"></div>
+              <div className="w-full border-t border-zinc-800"></div>
             </div>
             <div className="relative flex justify-center">
-              <span className="px-4 bg-black text-zinc-500 text-xs uppercase tracking-wider">or</span>
+              <span className="px-4 bg-black text-zinc-500 text-sm">OR</span>
             </div>
           </div>
 
@@ -85,7 +86,7 @@ export default function LoginPage() {
               <Input
                 type="text"
                 placeholder="Your Email or Username"
-                className="pl-10 h-11 bg-zinc-900/50 border-zinc-700/50 text-white text-sm placeholder:text-zinc-500 focus:border-zinc-500 focus:ring-0 rounded-md"
+                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white text-sm placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-0 rounded"
                 data-testid="input-email"
               />
             </div>
@@ -93,7 +94,7 @@ export default function LoginPage() {
             <div className="flex items-center gap-2">
               <Checkbox 
                 id="remember" 
-                className="border-zinc-600 data-[state=checked]:bg-white data-[state=checked]:text-black rounded-sm h-4 w-4" 
+                className="border-zinc-600 data-[state=checked]:bg-zinc-600 data-[state=checked]:border-zinc-600 rounded-sm h-4 w-4" 
               />
               <Label htmlFor="remember" className="text-sm text-zinc-400 cursor-pointer font-normal">
                 Remember me
@@ -102,7 +103,7 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              className="w-full h-11 bg-white text-black hover:bg-zinc-100 font-medium text-sm rounded-md"
+              className="w-full h-11 bg-white text-black hover:bg-zinc-200 font-medium text-sm rounded"
               data-testid="button-request-login"
             >
               Request Log In
