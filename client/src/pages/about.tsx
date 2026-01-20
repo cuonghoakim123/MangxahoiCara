@@ -69,7 +69,7 @@ export default function AboutPage() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link href="#" className="px-3 py-2 text-sm text-zinc-400 hover:text-white">
+            <Link href="/contact" className="px-3 py-2 text-sm text-zinc-400 hover:text-white">
               Contact
             </Link>
           </nav>
