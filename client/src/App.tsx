@@ -9,6 +9,8 @@ import LandingPage from "@/pages/landing";
 import LoginPage from "@/pages/login";
 import SignupPage from "@/pages/signup";
 import ExplorePage from "@/pages/explore";
+import JobsPage from "@/pages/jobs";
+import BlogPage from "@/pages/blog";
 
 function Router() {
   return (
@@ -17,6 +19,8 @@ function Router() {
       <Route path="/login" component={LoginPage} />
       <Route path="/signup" component={SignupPage} />
       <Route path="/explore" component={ExplorePage} />
+      <Route path="/jobs" component={JobsPage} />
+      <Route path="/blog" component={BlogPage} />
       <Route component={NotFound} />
     </Switch>
   );
