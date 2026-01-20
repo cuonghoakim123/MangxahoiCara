@@ -1,34 +1,36 @@
+import { useState } from "react";
 import { Link } from "wouter";
-import { Header } from "@/components/header";
 import { SiX, SiInstagram, SiDiscord } from "react-icons/si";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const categories = [
   {
     id: "1",
     title: "Editorial Features",
     image: "/attached_assets/image_1768870763586.png",
-    bgColor: "bg-zinc-800",
   },
   {
     id: "2",
     title: "Dev Blog",
-    image: "",
-    bgColor: "bg-amber-100",
-    placeholder: true,
+    image: "/attached_assets/image_1768870795003.png",
   },
   {
     id: "3",
     title: "FAQ",
-    image: "",
-    bgColor: "bg-sky-200",
+    bgColor: "bg-sky-300",
     isText: true,
   },
   {
     id: "4",
     title: "Join Our Team",
-    image: "",
-    bgColor: "bg-red-900",
+    image: "/attached_assets/image_1768870763586.png",
+    tint: "bg-red-900/50",
   },
 ];
 
@@ -68,29 +70,83 @@ const blogPosts = [
 ];
 
 export default function BlogPage() {
+  const [showCookieBanner, setShowCookieBanner] = useState(true);
+
   return (
     <div className="min-h-screen bg-black">
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-black">
-        <div className="flex h-14 items-center px-4 gap-6">
-          <Link href="/" className="flex items-center gap-1" data-testid="link-blog-logo">
+        <div className="flex h-14 items-center px-4 md:px-8">
+          <Link href="/" className="flex items-center mr-8" data-testid="link-blog-logo">
             <span className="text-xl font-serif text-white border-b border-white/50">Cara</span>
-            <span className="text-xs text-zinc-500 font-light">blog</span>
+            <span className="text-[10px] text-zinc-500 ml-1 mt-1">blog</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
-            <Link href="/blog" className="text-sm text-white hover:text-zinc-300">
-              Blog
-            </Link>
-            <Link href="#" className="text-sm text-zinc-400 hover:text-white">
+          <nav className="hidden md:flex items-center gap-1">
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 px-3 py-2 text-sm text-white hover:text-zinc-300">
+                Blog <ChevronDown className="h-3 w-3" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-zinc-900 border-zinc-700">
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  All Posts
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Art Challenges
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Dev Blog
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Editorial Features
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Bugs & Known Issues
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Link href="#" className="px-3 py-2 text-sm text-zinc-400 hover:text-white">
               Shop
             </Link>
-            <Link href="#" className="text-sm text-zinc-400 hover:text-white">
-              Download
-            </Link>
-            <Link href="#" className="text-sm text-zinc-400 hover:text-white">
-              About
-            </Link>
-            <Link href="#" className="text-sm text-zinc-400 hover:text-white">
+
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 px-3 py-2 text-sm text-zinc-400 hover:text-zinc-300">
+                Download <ChevronDown className="h-3 w-3" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-zinc-900 border-zinc-700">
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Android
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  iOS
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Cara Logo Download
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 px-3 py-2 text-sm text-zinc-400 hover:text-zinc-300">
+                About <ChevronDown className="h-3 w-3" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-zinc-900 border-zinc-700">
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Cara's Features
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  About Cara
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  Join Our Team
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-zinc-300 hover:text-white focus:text-white focus:bg-zinc-800">
+                  FAQ
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Link href="#" className="px-3 py-2 text-sm text-zinc-400 hover:text-white">
               Contact
             </Link>
           </nav>
@@ -112,7 +168,7 @@ export default function BlogPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-8">
+      <main className="max-w-5xl mx-auto px-4 py-8 pb-24">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
           {categories.map((cat) => (
             <div
@@ -120,7 +176,7 @@ export default function BlogPage() {
               className="group cursor-pointer"
               data-testid={`category-${cat.id}`}
             >
-              <div className={`aspect-square rounded-lg overflow-hidden ${cat.bgColor} relative`}>
+              <div className="aspect-square rounded-lg overflow-hidden relative bg-zinc-800">
                 {cat.image && (
                   <img
                     src={cat.image}
@@ -128,46 +184,45 @@ export default function BlogPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 )}
-                {cat.isText && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-sm font-medium text-zinc-700">Frequently Asked</span>
-                    <span className="text-sm font-medium text-zinc-700 absolute top-1/2 mt-3">Questions</span>
-                  </div>
+                {cat.tint && <div className={`absolute inset-0 ${cat.tint}`} />}
+                {cat.bgColor && (
+                  <div className={`absolute inset-0 ${cat.bgColor}`} />
                 )}
-                {cat.placeholder && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-12 bg-amber-200 rounded" />
+                {cat.isText && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                    <span className="text-sm font-medium text-zinc-700">Frequently Asked</span>
+                    <span className="text-sm font-medium text-zinc-700">Questions</span>
                   </div>
                 )}
               </div>
-              <p className="text-center text-sm text-zinc-300 mt-2">{cat.title}</p>
+              <p className="text-center text-sm text-zinc-300 mt-3">{cat.title}</p>
             </div>
           ))}
         </div>
 
-        <div className="space-y-8">
-          {blogPosts.map((post) => (
+        <div className="space-y-0">
+          {blogPosts.map((post, index) => (
             <article
               key={post.id}
-              className="flex flex-col md:flex-row gap-6 py-6 border-t border-zinc-800 first:border-t-0"
+              className={`flex flex-col md:flex-row gap-6 py-8 ${index > 0 ? 'border-t border-zinc-800' : ''}`}
               data-testid={`blog-post-${post.id}`}
             >
-              <div className="w-full md:w-48 h-48 flex-shrink-0 rounded-lg overflow-hidden bg-zinc-800">
+              <div className="w-full md:w-56 h-56 flex-shrink-0 rounded-lg overflow-hidden bg-zinc-800">
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
                 />
               </div>
               
-              <div className="flex-1">
-                <div className="flex items-center gap-2 text-xs text-zinc-500 mb-2">
+              <div className="flex-1 flex flex-col justify-center">
+                <div className="flex items-center gap-2 text-xs text-zinc-500 mb-3">
                   <span>{post.categories.join(", ")}</span>
                   <span className="text-zinc-600">•</span>
                   <span>{post.date}</span>
                 </div>
                 
-                <h2 className="text-xl font-semibold text-white mb-2 hover:text-zinc-300 cursor-pointer">
+                <h2 className="text-2xl font-semibold text-white mb-3 hover:text-zinc-300 cursor-pointer transition-colors">
                   {post.title}
                 </h2>
                 
@@ -175,7 +230,7 @@ export default function BlogPage() {
                 
                 <a
                   href="#"
-                  className="text-sm text-white font-medium underline hover:text-zinc-300"
+                  className="text-sm text-white font-medium underline underline-offset-4 hover:text-zinc-300 w-fit"
                   data-testid={`read-more-${post.id}`}
                 >
                   Read More
@@ -186,17 +241,29 @@ export default function BlogPage() {
         </div>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-zinc-900 border-t border-zinc-800 px-4 py-3 flex items-center justify-between text-xs text-zinc-500">
-        <p>By using this website, you agree to our use of cookies. We use cookies to provide you with a great experience and to help our website run effectively.</p>
-        <div className="flex gap-2 ml-4">
-          <button className="px-3 py-1.5 bg-zinc-800 text-zinc-300 rounded hover:bg-zinc-700" data-testid="button-decline-cookies">
-            Decline
-          </button>
-          <button className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700" data-testid="button-accept-cookies">
-            Accept
-          </button>
+      {showCookieBanner && (
+        <div className="fixed bottom-0 left-0 right-0 bg-zinc-900/95 border-t border-zinc-800 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 z-50">
+          <p className="text-center sm:text-left">
+            By using this website, you agree to our use of cookies. We use cookies to provide you with a great experience and to help our website run effectively.
+          </p>
+          <div className="flex gap-2 flex-shrink-0">
+            <button 
+              onClick={() => setShowCookieBanner(false)}
+              className="px-4 py-2 bg-zinc-800 text-zinc-300 rounded hover:bg-zinc-700 transition-colors" 
+              data-testid="button-decline-cookies"
+            >
+              Decline
+            </button>
+            <button 
+              onClick={() => setShowCookieBanner(false)}
+              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors" 
+              data-testid="button-accept-cookies"
+            >
+              Accept
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
