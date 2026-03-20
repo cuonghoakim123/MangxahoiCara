@@ -1,34 +1,114 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Mail, User } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Mail, Lock, User } from "lucide-react";
 import { SiApple } from "react-icons/si";
 import { FcGoogle } from "react-icons/fc";
+import { signInWithGoogle } from "@/lib/firebase";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
-const heroArtwork = "/attached_assets/image_1768870795003.png";
+const heroArtwork = "/2.png";
 
 export default function SignupPage() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const handleGoogleSignup = async () => {
+    setIsLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (error: any) {
+      setIsLoading(false);
+      toast({
+        title: "Sign up error",
+        description: error.message || "Unable to sign up with Google",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (formData.password !== formData.confirmPassword) {
+      toast({
+        title: "Error",
+        description: "Passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      toast({
+        title: "Error",
+        description: "Password must be at least 6 characters",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: formData.username,
+          email: formData.email,
+          password: formData.password,
+          displayName: formData.username,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Registration failed");
+      }
+
+      toast({
+        title: "Success!",
+        description: "Account created successfully",
+      });
+      
+      setLocation("/");
+    } catch (error: any) {
+      toast({
+        title: "Registration failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-black flex">
-      {/* Left Side - Artwork */}
+      {/* Left Side - Featured Post */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <img
           src={heroArtwork}
-          alt="Artwork by Tobias Kwan"
+          alt="Featured post"
           className="absolute inset-0 w-full h-full object-cover"
         />
         {/* Logo */}
         <div className="absolute top-6 left-6 z-10">
           <Link href="/" className="flex items-baseline gap-1">
             <span className="text-2xl text-white tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Cara</span>
-            <span className="text-[10px] text-white/60 font-light">beta</span>
+            <span className="text-[10px] text-white/60 font-light">Premium</span>
           </Link>
-        </div>
-        {/* Artist Credit */}
-        <div className="absolute bottom-6 left-6 z-10">
-          <p className="text-xs text-white/70">Art by: Tobias Kwan</p>
         </div>
       </div>
 
@@ -39,29 +119,29 @@ export default function SignupPage() {
           <div className="lg:hidden mb-8 text-center">
             <Link href="/" className="inline-flex items-baseline gap-1">
               <span className="text-2xl text-white" style={{ fontFamily: 'Georgia, serif' }}>Cara</span>
-              <span className="text-[10px] text-white/60 font-light">beta</span>
+              <span className="text-[10px] text-white/60 font-light">Premium</span>
             </Link>
           </div>
 
           {/* Header */}
           <h1 className="text-2xl font-semibold text-white mb-1">Sign Up</h1>
-          <p className="text-zinc-400 text-sm mb-8">Create your account to get started!</p>
+          <p className="text-zinc-400 text-sm mb-8">Create your account</p>
 
           {/* Social Signup Buttons */}
           <div className="space-y-3 mb-6">
             <button
               type="button"
-              className="w-full h-11 flex items-center justify-center gap-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded text-white text-sm font-medium transition-colors"
-              data-testid="button-google-signup"
+              onClick={handleGoogleSignup}
+              disabled={isLoading}
+              className="w-full h-11 flex items-center justify-center gap-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded text-white text-sm font-medium transition-colors disabled:opacity-50"
             >
               <FcGoogle className="h-5 w-5" />
-              Sign Up with Google
+              {isLoading ? "Signing up..." : "Sign Up with Google"}
             </button>
 
             <button
               type="button"
               className="w-full h-11 flex items-center justify-center gap-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded text-white text-sm font-medium transition-colors"
-              data-testid="button-apple-signup"
             >
               <SiApple className="h-5 w-5" />
               Sign Up with Apple
@@ -79,7 +159,7 @@ export default function SignupPage() {
           </div>
 
           {/* Signup Form */}
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="relative">
               <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500">
                 <User className="h-4 w-4" />
@@ -87,8 +167,10 @@ export default function SignupPage() {
               <Input
                 type="text"
                 placeholder="Username"
-                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white text-sm placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-0 rounded"
-                data-testid="input-username"
+                value={formData.username}
+                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                required
+                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500"
               />
             </div>
 
@@ -98,31 +180,61 @@ export default function SignupPage() {
               </div>
               <Input
                 type="email"
-                placeholder="Email Address"
-                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white text-sm placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-0 rounded"
-                data-testid="input-email"
+                placeholder="Email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500"
               />
             </div>
 
-            <div className="flex items-start gap-2">
+            <div className="relative">
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500">
+                <Lock className="h-4 w-4" />
+              </div>
+              <Input
+                type="password"
+                placeholder="Password (min 6 characters)"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                required
+                minLength={6}
+                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500"
+              />
+            </div>
+
+            <div className="relative">
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500">
+                <Lock className="h-4 w-4" />
+              </div>
+              <Input
+                type="password"
+                placeholder="Confirm Password"
+                value={formData.confirmPassword}
+                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                required
+                minLength={6}
+                className="pl-10 h-11 bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500"
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
               <Checkbox 
                 id="terms" 
-                className="border-zinc-600 data-[state=checked]:bg-zinc-600 data-[state=checked]:border-zinc-600 rounded-sm h-4 w-4 mt-0.5" 
+                required
+                className="border-zinc-600 data-[state=checked]:bg-zinc-600 data-[state=checked]:border-zinc-600 rounded-sm h-4 w-4" 
               />
-              <Label htmlFor="terms" className="text-sm text-zinc-400 cursor-pointer leading-relaxed font-normal">
-                I agree to the{" "}
-                <a href="#" className="text-blue-500 hover:text-blue-400 transition-colors">Terms of Service</a>
-                {" "}and{" "}
-                <a href="#" className="text-blue-500 hover:text-blue-400 transition-colors">Privacy Policy</a>
+              <Label htmlFor="terms" className="text-sm text-zinc-400 cursor-pointer font-normal">
+                I agree to the Terms of Service and Privacy Policy
               </Label>
             </div>
 
             <Button
               type="submit"
-              className="w-full h-11 bg-white text-black hover:bg-zinc-200 font-medium text-sm rounded"
-              data-testid="button-create-account"
+              disabled={isLoading}
+              className="w-full h-11 bg-white text-black hover:bg-zinc-200 font-medium text-sm rounded disabled:opacity-50"
             >
-              Create Account
+              {isLoading ? "Creating account..." : "Create Account"}
             </Button>
           </form>
 

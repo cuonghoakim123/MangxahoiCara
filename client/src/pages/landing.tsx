@@ -10,8 +10,11 @@ export default function LandingPage() {
       <main className="flex flex-col items-center justify-center px-4 py-16 md:py-24">
         <div className="max-w-xl text-center">
           <h1 className="text-4xl md:text-5xl font-serif mb-8">
-            <span className="border-b-2 border-white pb-1">Cara</span>
-            <span className="text-zinc-500 text-2xl ml-2 font-light">beta</span>
+            <span className="inline-flex items-baseline">
+              <span className="border-b-2 border-white pb-1 leading-none mr-1">C</span>
+              <span>ara</span>
+            </span>
+            <span className="text-zinc-500 text-2xl ml-2 font-light">Premium</span>
           </h1>
 
           <div className="space-y-6 text-zinc-300 text-sm leading-relaxed text-left">

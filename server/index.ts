@@ -1,16 +1,62 @@
+import 'dotenv/config';
 import express, { type Request, Response, NextFunction } from "express";
+import session from "express-session";
+import createMemoryStore from "memorystore";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 
 const app = express();
 const httpServer = createServer(app);
+const MemoryStore = createMemoryStore(session);
 
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
   }
 }
+
+// Trust proxy - important for cookies to work correctly
+app.set('trust proxy', 1);
+
+// CORS configuration - must be before session
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Credentials', 'true');
+  res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
+  res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,UPDATE,OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+  next();
+});
+
+// Session configuration - simplified for debugging
+const sessionMiddleware = session({
+  secret: 'cara-clone-secret-key',
+  resave: false,
+  saveUninitialized: true, // Changed to true to create session immediately
+  store: new MemoryStore({
+    checkPeriod: 86400000,
+  }),
+  cookie: {
+    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+  },
+  name: 'cara.sid',
+});
+
+app.use(sessionMiddleware);
+
+// Force session to be saved and cookie to be set
+app.use((req, res, next) => {
+  if (!req.session) {
+    return next(new Error('Session not initialized'));
+  }
+  
+  // Touch session to ensure it's saved - store timestamp as data
+  (req.session as any).lastAccess = Date.now();
+  next();
+});
 
 app.use(
   express.json({
@@ -21,6 +67,33 @@ app.use(
 );
 
 app.use(express.urlencoded({ extended: false }));
+
+// Debug middleware to log session info (only for API routes)
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    console.log('=== API Request ===');
+    console.log('Path:', req.path);
+    console.log('Method:', req.method);
+    console.log('Session ID:', req.sessionID);
+    console.log('User ID in session:', req.session.userId);
+    console.log('Cookie header:', req.headers.cookie);
+    
+    // Log response headers
+    const originalSetHeader = res.setHeader;
+    res.setHeader = function(name: string, value: any) {
+      if (name.toLowerCase() === 'set-cookie') {
+        console.log('🍪 Setting cookie:', value);
+      }
+      return originalSetHeader.call(this, name, value);
+    };
+    
+    console.log('==================');
+  }
+  next();
+});
+
+// Serve uploaded files
+app.use('/uploads', express.static('client/public/uploads'));
 
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
@@ -94,7 +167,6 @@ app.use((req, res, next) => {
     {
       port,
       host: "0.0.0.0",
-      reusePort: true,
     },
     () => {
       log(`serving on port ${port}`);
